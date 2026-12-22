@@ -57,7 +57,7 @@ main{
     padding: 24px;
 }
 
-button{
+button, .bigbutton{
 font-family: 'Courier New', Courier, monospace;
 font-weight: bold;
 color: #341e5b ;
@@ -70,9 +70,13 @@ cursor: pointer;
 box-shadow: 2px 2px 0 #341e5b;
 }
 
-button:hover{
+button:hover, .bigbutton:hover{
 background: #ff1212;
 transform: translateY(-2px);
+}
+
+#picinput{
+    display: none;
 }
 
 #board{

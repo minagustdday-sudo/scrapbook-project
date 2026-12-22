@@ -108,6 +108,14 @@ cursor: grab;
 user-select: none;
 }
 
+.item:active{
+cursor: grabbing;
+}
+
+.item.selected{
+outline: 3px dashed #33ff0f;
+}
+
 .polaroid{
 background: white;
 padding: 10px 10px 30px 10px;

@@ -27,3 +27,54 @@ function addPhoto(src){
     card.appendChild(img);
     board.appendChild(card);
 }
+
+const undo = document.getElementById("undo");
+const clear = document.getElementByIdById("clear");
+let selected = null;
+let dragged = null;
+let offsetX = 0;
+let offsetY = 0;
+board.addEventListener("pointerdown", function(e){
+const item = e.target.closest(".item");
+if(!item){
+    if(selected){
+        selected.classList.remove("selected");
+        selected = null;
+    }
+    return;
+}
+if(selected && selected !== item){
+    selected.classList.remove("selected");
+}
+selected = item;
+selected.classList.add("selected");
+selected.style.zIndez = topz++;
+dragged = item;
+const rect = item.getBoundingClientRect();
+offsetX = e.clientX - rect.left;
+offsetY = e.clientY - rect.top;
+});
+
+document.addEventListener("pointermove", function(e){
+if(!dragged){
+    return;
+}
+const boardRect = board.getBoundingClientRect();
+dragged.style.left = (e.clientX - boardRect.left - offsetX) + "px";
+dragged.style.top = (e.clientY - boardRect.top - offsetY) + "px";
+});
+
+document.addEventListener("pointerup", function(){
+dragged = null;
+});
+
+undo.addEventListener("click", function(){
+if(board.lastElementChild){
+    board.removeChild(board.lastElementChild);
+}
+});
+
+clear.addEventListener("click", function() {
+board.innerHTML = "";
+selected = null;
+});

@@ -99,3 +99,25 @@ transform: translateY(-2px);
 .paper{
     background-color: whitesmoke;
 }
+
+.item{
+position: absolute;
+left: 80px;
+top: 80px;
+cursor: grab;
+user-select: none;
+}
+
+.polaroid{
+background: white;
+padding 10px 10px 30px 10px;
+border-radius: 4px;
+box-shadow: 0 6px 16px black;
+width: 200px;
+}
+
+.polaroid img{
+width: 100%;
+display: block;
+pointer-events: none;
+}

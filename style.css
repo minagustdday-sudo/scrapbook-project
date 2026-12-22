@@ -75,18 +75,6 @@ background: #ff1212;
 transform: translateY(-2px);
 }
 
-#help{
-    position:fixed;
-    top: 65px;
-    right:20px;
-    width: 300px;
-    padding: 10px 16px;
-    background-color: white;
-    border: solid #5dff80;
-    border-radius: 14px;
-    z-index: 100000;
-}
-
 #board{
     position: relative;
     width: 900px;

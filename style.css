@@ -70,6 +70,13 @@ cursor: pointer;
 box-shadow: 2px 2px 0 #341e5b;
 }
 
+.bigbutton{
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+}
+
 button:hover, .bigbutton:hover{
 background: #ff1212;
 transform: translateY(-2px);

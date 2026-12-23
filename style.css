@@ -155,13 +155,22 @@ cursor: text;
     width: 120px;
     height: 30px;
     background: rgb(173, 216, 230);
-    border-left: 2px dashed;
-    border-right: 2px dashed;
+    border: none;
     box-shadow: 0 2px 5px gray;
+    clip-path: polygon(
+    0% 0%, 100% 0%,
+    97% 15%, 100% 30%, 96% 45%, 100% 60%, 97% 75%, 100% 90%, 98% 100%,
+    0% 100%,
+    3% 85%, 0% 70%, 4% 55%, 0% 40%, 3% 25%, 0% 10%
+  );
 }
-
 
 .stickers{
     font-size: 48px;
     line-height: 1;
+}
+
+.sticker{
+font-size: 42px;
+line-height: 1;
 }

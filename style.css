@@ -140,3 +140,13 @@ pointer-events: none;
     border-radius: 2px;
 }
 
+.note-text {
+width:100%;
+min-height: 110px;
+outline:none;
+font-family: 'Courier New', Courier, monospace;
+font-size: 14px;
+line-height: 1.5;
+white-space: pre-wrap;
+cursor: text;
+}

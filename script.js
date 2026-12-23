@@ -78,3 +78,20 @@ clear.addEventListener("click", function() {
 board.innerHTML = "";
 selected = null;
 });
+
+const addnote = document.getElementById("addnote");
+addnote.addEventListener("click",function() {
+const note = document.createElement("div");
+note.className= "item note";
+note.style.left = (100 + Math.random() * 140) + "px";
+note.style.top= (100 + Math.random() * 120) + "px";
+note.style.transform = "rotate(" + (Math.random() * 10 - 5) + "deg)";
+note.style.zIndex = topz++;
+
+const text = document.createElement("div");
+text.className= "notetext";
+text.contentEditable = "true";
+text.textContent = "Write smth..."
+note.appendChild(text);
+board.appendChild(note);
+});

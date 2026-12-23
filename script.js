@@ -39,6 +39,8 @@ const item = e.target.closest(".item");
 if(!item){
     if(selected){
         selected.classList.remove("selected");
+        rotation.value = selected.dataset.angle || 0;
+        size.value = selected.dataset.scale || 1;
         selected = null;
     }
     return;
@@ -128,5 +130,41 @@ stickers[i].addEventListener("click", function() {
     sticker.style.zIndex = topz++;
     board.appendChild(sticker);
 });
-
 }
+
+
+document.getElementById(plain).addEventListener("click", function(){
+    board.className = "paper";
+});
+
+document.getElementById("dots").addEventListener("click", function(){
+    board.className= "dots";
+});
+
+document.getElementById("grid").addEventListener("click", function(){
+    board.className = "grid";
+});
+
+document.getElementById(kraft).addEventListener("click", function(){
+    board.className = "kraft";
+});
+
+const rotateRange = document.getElementById("rotation");
+const scaleRange = document.getElementById("size");
+const deletes = document.getElementById("delete");
+function updateTransform(){
+    if(!selected) return;
+    const angle= rotation.value;
+    const size = size.value;
+    selected.dataset.angle = angle;
+    selected.dataset.scale = scale;
+    selected.style.transform = "rotate(" +angle + "deg) scale("+scale+")";
+}
+rotation.addEventListener("input", updateTransform);
+size.addEventListener("input", updateTransform);
+deletes.addEventListener("click",function(){
+    if(selected){
+        board.removeChild(selected);
+        selected = null;
+    }
+});

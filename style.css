@@ -174,3 +174,27 @@ cursor: text;
 font-size: 42px;
 line-height: 1;
 }
+
+.dots{
+background-color:rgb(255, 255, 255);
+background-image: radial-gradient(blue 1.2px, transparent 1.2px);
+background-size:20px 20px;
+}
+
+.grid{
+background-color: #ffffff;
+background-image: linear-gradient(to right, blue 1px, transparent 1px), linear-gradient(to bottom, blue 1px, transparent 1px);
+background-size: 16px 16px;
+}
+
+.kraft{
+background-color: lightsalmon;
+background-image: radial-gradient(brown 1px, transparent 0);
+background-size: 16px 16px;
+}
+
+input[type="range"]{
+width: 100%;
+margin:4px 0 10px 0;
+accent-color: #ff561d ;
+}

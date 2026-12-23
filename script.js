@@ -39,8 +39,6 @@ const item = e.target.closest(".item");
 if(!item){
     if(selected){
         selected.classList.remove("selected");
-        rotation.value = selected.dataset.angle || 0;
-        size.value = selected.dataset.scale || 1;
         selected = null;
     }
     return;
@@ -50,6 +48,8 @@ if(selected && selected !== item){
 }
 selected = item;
 selected.classList.add("selected");
+rotation.value = selected.dataset.angle || 0;
+size.value = selected.dataset.scale || 1;
 selected.style.zIndex = topz++;
 dragged = item;
 const rect = item.getBoundingClientRect();
@@ -133,7 +133,7 @@ stickers[i].addEventListener("click", function() {
 }
 
 
-document.getElementById(plain).addEventListener("click", function(){
+document.getElementById("plain").addEventListener("click", function(){
     board.className = "paper";
 });
 
@@ -145,7 +145,7 @@ document.getElementById("grid").addEventListener("click", function(){
     board.className = "grid";
 });
 
-document.getElementById(kraft).addEventListener("click", function(){
+document.getElementById("kraft").addEventListener("click", function(){
     board.className = "kraft";
 });
 

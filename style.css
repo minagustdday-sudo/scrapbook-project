@@ -129,3 +129,14 @@ width: 100%;
 display: block;
 pointer-events: none;
 }
+
+
+.note{
+    width:180px;
+    min-height: 150px;
+    padding: 14px;
+    background: #fff3b0;
+    box-shadow: 0 6px 14px black;
+    border-radius: 2px;
+}
+

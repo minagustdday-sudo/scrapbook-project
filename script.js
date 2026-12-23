@@ -116,15 +116,15 @@ tape.style.zIndex = topz++;
 board.appendChild(tape);
 });
 
-const sticker = document.querySelectorAll(".sticker");
-for(let i=0; i<sticker.length; i++){
-sticker[i].addEventListener("click", function() {
+const stickers = document.querySelectorAll(".stickers");
+for(let i=0; i<stickers.length; i++){
+stickers[i].addEventListener("click", function() {
     const sticker = document.createElement("div");
     sticker.className= "item sticker";
-    sticker.textContent = sticker[i].textContent;
+    sticker.textContent = stickers[i].textContent;
     sticker.style.left = (120 + Math.random() * 200) + "px";
     sticker.style.top= (120 + Math.random() * 200) + "px";
-    sticker.style.transform= "rotate(" (120 +Math.random() *20 - 10) + "deg)";
+    sticker.style.transform = "rotate("+ (Math.random() *20 - 10) + "deg)";
     sticker.style.zIndex = topz++;
     board.appendChild(sticker);
 });

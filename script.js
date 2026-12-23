@@ -95,3 +95,38 @@ text.textContent = "Write smth..."
 note.appendChild(text);
 board.appendChild(note);
 });
+
+const addtape = document.getElementById("addtape");
+const tapeColors = [
+"rgba(173, 216, 230, 0.75)",
+"rgba(255, 182, 193, 0.75)",
+"rgba(255, 239, 150, 0.75)",
+"rgba(195, 235, 195, 0.75)",
+"rgba(255, 103, 129, 0.75)"
+];
+
+addtape.addEventListener("click", function() {
+const tape = document.createElement("div");
+tape.className = "item tape";
+tape.style.left = (100 + Math.random() * 200) + "px";
+tape.style.top= (60 + Math.random() * 150) + "px";
+tape.style.transform = "rotate(" + (Math.random() * 30 - 15) + "deg)";
+tape.style.background = tapeColors[Math.floor(Math.random() * tapeColors.length)];
+tape.style.zIndex = topz++;
+board.appendChild(tape);
+});
+
+const sticker = document.querySelectorAll(".sticker");
+for(let i=0; i<sticker.length; i++){
+sticker[i].addEventListener("click", function() {
+    const sticker = document.createElement("div");
+    sticker.className= "item sticker";
+    sticker.textContent = sticker[i].textContent;
+    sticker.style.left = (120 + Math.random() * 200) + "px";
+    sticker.style.top= (120 + Math.random() * 200) + "px";
+    sticker.style.transform= "rotate(" (120 +Math.random() *20 - 10) + "deg)";
+    sticker.style.zIndex = topz++;
+    board.appendChild(sticker);
+});
+
+}

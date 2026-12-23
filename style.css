@@ -140,7 +140,7 @@ pointer-events: none;
     border-radius: 2px;
 }
 
-.note-text {
+.notetext {
 width:100%;
 min-height: 110px;
 outline:none;
@@ -149,4 +149,19 @@ font-size: 14px;
 line-height: 1.5;
 white-space: pre-wrap;
 cursor: text;
+}
+
+.tape {
+    width: 120px;
+    height: 30px;
+    background: rgb(173, 216, 230);
+    border-left: 2px dashed;
+    border-right: 2px dashed;
+    box-shadow: 0 2px 5px gray;
+}
+
+
+.sticker{
+    font-size: 48px;
+    line-height: 1;
 }

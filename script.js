@@ -48,8 +48,8 @@ if(selected && selected !== item){
 }
 selected = item;
 selected.classList.add("selected");
-rotation.value = selected.dataset.angle || 0;
-size.value = selected.dataset.scale || 1;
+rotateRange.value = selected.dataset.angle || 0;
+scaleRange.value = selected.dataset.scale || 1;
 selected.style.zIndex = topz++;
 dragged = item;
 const rect = item.getBoundingClientRect();
@@ -154,17 +154,33 @@ const scaleRange = document.getElementById("size");
 const deletes = document.getElementById("delete");
 function updateTransform(){
     if(!selected) return;
-    const angle= rotation.value;
-    const size = size.value;
+    const angle= rotateRange.value;
+    const scale = scaleRange.value;
     selected.dataset.angle = angle;
     selected.dataset.scale = scale;
     selected.style.transform = "rotate(" +angle + "deg) scale("+scale+")";
 }
-rotation.addEventListener("input", updateTransform);
-size.addEventListener("input", updateTransform);
+rotateRange.addEventListener("input", updateTransform);
+scaleRange.addEventListener("input", updateTransform);
 deletes.addEventListener("click",function(){
     if(selected){
         board.removeChild(selected);
         selected = null;
     }
+});
+
+const save = document.getElementById("save");
+save.addEventListener("click", function(){
+if (selected){
+    selected.classList.remove("selected");
+}
+html2canvas(board, {scale:2}).then(function(canvas){
+    const link = document.createElement("a");
+    link.download= "myscrapbook.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    if(selected){
+        selected.classList.add("selected");
+      }
+    });
 });

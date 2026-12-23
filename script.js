@@ -29,7 +29,7 @@ function addPhoto(src){
 }
 
 const undo = document.getElementById("undo");
-const clear = document.getElementByIdById("clear");
+const clear = document.getElementById("clear");
 let selected = null;
 let dragged = null;
 let offsetX = 0;
@@ -48,7 +48,7 @@ if(selected && selected !== item){
 }
 selected = item;
 selected.classList.add("selected");
-selected.style.zIndez = topz++;
+selected.style.zIndex = topz++;
 dragged = item;
 const rect = item.getBoundingClientRect();
 offsetX = e.clientX - rect.left;
